@@ -73,13 +73,13 @@
           const w = ctx.measureText(text).width + 14;
           const h = 22;
           ctx.fillStyle = "#ffffff";
-          roundRect(ctx, x - w / 2, y - h, w, h, 6);
+          roundRect(ctx, x - w / 2, y - h, w, h, 0);
           ctx.fill();
-          ctx.strokeStyle = "#e9e9ec";
+          ctx.strokeStyle = "#d0d7de";
           ctx.lineWidth = 1;
-          roundRect(ctx, x - w / 2, y - h, w, h, 6);
+          roundRect(ctx, x - w / 2, y - h, w, h, 0);
           ctx.stroke();
-          ctx.fillStyle = "#0b0b0f";
+          ctx.fillStyle = "#1f2328";
           ctx.fillText(text, x, y - 4);
         });
         ctx.restore();
@@ -102,8 +102,8 @@
     Chart.defaults.font.family =
       '"Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
     Chart.defaults.font.size = 12;
-    Chart.defaults.color = "#6b6b75";
-    Chart.defaults.borderColor = "#e9e9ec";
+    Chart.defaults.color = "#57606a";
+    Chart.defaults.borderColor = "#d0d7de";
 
     const ctx = document.getElementById("chart-total");
     if (!ctx) return;
@@ -123,7 +123,7 @@
             data: values,
             backgroundColor: colors.map((c) => c + "e0"),
             hoverBackgroundColor: colors,
-            borderRadius: 10,
+            borderRadius: 0,
             maxBarThickness: 64,
           },
         ],
@@ -135,11 +135,11 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#0b0b0f",
+            backgroundColor: "#1f2328",
             titleFont: { weight: "600", size: 13 },
             bodyFont: { size: 12 },
             padding: 10,
-            cornerRadius: 8,
+            cornerRadius: 0,
             displayColors: false,
             callbacks: {
               title: (items) => `#${items[0].dataIndex + 1} · ${items[0].label}`,
@@ -154,16 +154,16 @@
             max: 30,
             ticks: {
               stepSize: 1,
-              color: "#9a9aa3",
+              color: "#8c959f",
               font: { size: 11 },
               callback: (v) => v,
             },
-            grid: { color: "#f1f1f3", drawBorder: false },
+            grid: { color: "#eaecef", drawBorder: false },
             border: { display: false },
           },
           x: {
             ticks: {
-              color: "#2c2c34",
+              color: "#3c414a",
               font: { size: 12, weight: "500" },
               padding: 6,
               callback: function (val) {
@@ -173,7 +173,7 @@
               },
             },
             grid: { display: false, drawBorder: false },
-            border: { color: "#e9e9ec" },
+            border: { color: "#d0d7de" },
           },
         },
       },

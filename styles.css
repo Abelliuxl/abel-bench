@@ -1,16 +1,19 @@
-/* Abel Bench — 极简版：开门见山，进入即柱状图 */
+/* Abel Bench — GitHub 风格：清晰明快，圆角克制 */
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #fafafa;
-  --line: #e9e9ec;
-  --ink: #0b0b0f;
-  --ink-2: #2c2c34;
-  --muted: #6b6b75;
-  --muted-2: #9a9aa3;
-  --radius: 18px;
-  --radius-sm: 10px;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 24px rgba(20, 20, 30, 0.05);
+  --bg-subtle: #f6f8fa;
+  --border: #d0d7de;
+  --border-muted: #e6e8eb;
+  --ink: #1f2328;
+  --ink-2: #3c414a;
+  --muted: #57606a;
+  --muted-2: #8c959f;
+  --accent: #6d28d9;
+  --accent-2: #4f46e5;
+  --radius: 0;
+  --radius-sm: 0;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.04);
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
@@ -48,7 +51,7 @@ a {
 /* ===== Hero（含主图） ===== */
 
 .hero {
-  padding: 56px 0 24px;
+  padding: 64px 0 28px;
 }
 
 .hero-head {
@@ -60,19 +63,18 @@ a {
 }
 
 .hero-title {
-  font-size: clamp(56px, 9vw, 96px);
+  font-size: clamp(52px, 8vw, 88px);
   line-height: 0.95;
   letter-spacing: -0.04em;
-  font-weight: 800;
+  font-weight: 700;
   margin: 0;
   color: var(--ink);
 }
 
+/* "Bench"：实色灰 + 略轻字重，靠明度对比建立主次，告别渐变 */
 .hero-accent {
-  background: linear-gradient(135deg, #6d28d9 0%, #1d4ed8 60%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .hero-meta {
@@ -85,21 +87,21 @@ a {
 .meta-tag {
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding: 0 10px;
+  height: 24px;
+  padding: 0 9px;
   font-size: 12px;
   font-weight: 600;
-  background: #111;
+  background: var(--ink);
   color: #fff;
-  border-radius: 999px;
-  letter-spacing: 0.06em;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
 }
 
 .meta-date {
   font-family: var(--mono);
   font-size: 13px;
   color: var(--muted-2);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -111,14 +113,16 @@ a {
   line-height: 1.45;
 }
 
+/* 头条结论：左侧色条 callout，取代大胶囊 */
 .headline {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px 10px 10px;
-  background: #f6f3ff;
-  border: 1px solid #e6dcff;
-  border-radius: 999px;
+  padding: 10px 16px 10px 13px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
   font-size: 14px;
   color: var(--ink-2);
   max-width: 100%;
@@ -133,25 +137,26 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 26px;
-  min-width: 38px;
-  padding: 0 10px;
-  border-radius: 999px;
+  height: 24px;
+  min-width: 36px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 12px;
-  background: linear-gradient(135deg, #6d28d9, #1d4ed8);
+  background: var(--accent);
   color: #fff;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
+  flex-shrink: 0;
 }
 
 /* ===== 主图卡片 ===== */
 
 .chart-card {
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px 24px 24px;
+  padding: 22px 24px 24px;
   box-shadow: var(--shadow);
 }
 
@@ -168,12 +173,12 @@ a {
 /* ===== 排名表 ===== */
 
 .section {
-  padding: 32px 0 80px;
+  padding: 40px 0 88px;
 }
 
 .table-wrap {
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
@@ -188,13 +193,11 @@ a {
 .rank-table thead th {
   text-align: left;
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  padding: 14px 20px;
-  background: #fafafa;
-  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  padding: 12px 20px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
 }
 
 .rank-table th.num,
@@ -204,8 +207,8 @@ a {
 }
 
 .rank-table tbody td {
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--line);
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border-muted);
   vertical-align: middle;
 }
 
@@ -213,29 +216,40 @@ a {
   border-bottom: none;
 }
 
+.rank-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.rank-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
 .rank-cell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #f1f1f3;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
   font-weight: 700;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--ink-2);
+  border: 1px solid var(--border-muted);
 }
 
 .rank-cell.rank-1 {
-  background: #1a1a1a;
+  background: var(--ink);
   color: #fff;
+  border-color: var(--ink);
 }
 
 .rank-cell.rank-2,
 .rank-cell.rank-3 {
-  background: #e6e6eb;
+  background: #eaecef;
   color: var(--ink);
+  border-color: #d8dee4;
 }
 
 .model-cell {
@@ -263,42 +277,43 @@ a {
   align-items: center;
   justify-content: center;
   height: 22px;
-  padding: 0 10px;
+  padding: 0 9px;
   font-size: 11px;
   font-weight: 700;
-  border-radius: 999px;
-  letter-spacing: 0.06em;
-  background: #f1f1f3;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  background: var(--bg-subtle);
   color: var(--ink-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 
 .tier-S {
-  background: #1a1a1a;
+  background: var(--ink);
   color: #fff;
-  border-color: #1a1a1a;
+  border-color: var(--ink);
 }
 
 .tier-A {
-  background: #ecfdf5;
-  color: #047857;
-  border-color: #c7f0d8;
+  background: #dafbe1;
+  color: #1a7f37;
+  border-color: #aceebb;
 }
 
 .tier-A- {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-color: #d3e0fa;
+  background: #ddf4ff;
+  color: #0969da;
+  border-color: #54aeff;
 }
 
 .tier-Bplus {
-  background: #fff1f6;
-  color: #be185d;
-  border-color: #fbd0e3;
+  background: #fff8c5;
+  color: #9a6700;
+  border-color: #d4a72c;
 }
 
 .total-cell {
-  font-weight: 700;
+  font-family: var(--mono);
+  font-weight: 600;
   font-size: 15px;
 }
 
@@ -307,7 +322,7 @@ a {
 .footer {
   background: var(--bg);
   padding: 32px 0 48px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
 }
 
 .footer-inner {
@@ -324,7 +339,7 @@ a {
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--ink);
   color: #fff;
   font-weight: 800;
@@ -356,10 +371,10 @@ a {
 
 @media (max-width: 900px) {
   .hero {
-    padding: 36px 0 16px;
+    padding: 40px 0 20px;
   }
   .section {
-    padding: 24px 0 56px;
+    padding: 28px 0 64px;
   }
   .chart-box-main {
     height: 380px;
@@ -381,7 +396,7 @@ a {
     align-items: flex-start;
   }
   .hero-title {
-    font-size: 56px;
+    font-size: 52px;
   }
   .chart-box-main {
     height: 320px;
@@ -395,7 +410,13 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-table tbody tr {
+    transition: none;
+  }
 }
