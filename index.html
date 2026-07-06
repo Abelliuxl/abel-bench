@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-en="Abel Bench — Model evaluation" data-zh="Abel Bench — 模型横向评测">Abel Bench — 模型横向评测</title>
+    <meta
+      name="description"
+      data-en="Abel Bench: a benchmark for code implementation, constraint reasoning, and financial retrieval."
+      data-zh="Abel Bench：面向代码实现、约束推理和金融信息核验的模型横向评测。"
+      content="Abel Bench：面向代码实现、约束推理和金融信息核验的模型横向评测。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <!-- Hero / 总图同区，开门见山 -->
+      <section class="hero">
+        <div class="container">
+          <header class="hero-head">
+            <h1 class="hero-title">
+              Abel <span class="hero-accent">Bench</span>
+            </h1>
+            <div class="hero-meta">
+              <span class="meta-tag">v1</span>
+              <span class="meta-date">2026 · 07 · 04</span>
+            </div>
+          </header>
+
+          <p class="hero-sub" data-en="A benchmark for code implementation, constraint reasoning, and financial retrieval." data-zh="面向代码实现、约束推理和金融信息核验的模型横向评测。">
+            面向代码实现、约束推理和金融信息核验的模型横向评测。
+          </p>
+
+          <div class="headline">
+            <span class="rank-pill">#1</span>
+            <span class="headline-text" data-en="<strong>glm-5.2</strong> leads. <strong>dpsk-flash</strong> and <strong>dpsk-pro</strong> round out the top tier." data-zh="<strong>glm-5.2</strong> 暂列综合第一；<strong>dpsk-flash</strong> 与 <strong>dpsk-pro</strong> 同处第一梯队。">
+              <strong>glm-5.2</strong> 暂列综合第一；<strong>dpsk-flash</strong> 与
+              <strong>dpsk-pro</strong> 同处第一梯队。
+            </span>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-box chart-box-main">
+              <canvas id="chart-total"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 极简排名表：4 列 -->
+      <section class="section">
+        <div class="container">
+          <div class="table-wrap">
+            <table class="rank-table">
+              <thead>
+                <tr>
+                  <th data-en="Rank" data-zh="排名">排名</th>
+                  <th data-en="Model" data-zh="模型">模型</th>
+                  <th class="num" data-en="Total / 30" data-zh="总分 / 30">总分 / 30</th>
+                  <th data-en="Tier" data-zh="等级">等级</th>
+                </tr>
+              </thead>
+              <tbody id="rank-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div>
+            <span class="brand-mark small">A</span>
+            <span class="brand-name small">Abel Bench</span>
+            <span class="footer-tag" data-en="by Abel Lu · 2026" data-zh="by Abel Lu · 2026">by Abel Lu · 2026</span>
+          </div>
+          <div class="footer-note" data-en="Public benchmark results · Source: Abel Bench v1" data-zh="公开评测结果 · 数据来源：Abel Bench v1">公开评测结果 · 数据来源：Abel Bench v1</div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="data.js"></script>
+    <script src="chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
